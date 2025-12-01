@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contract Value Calculator | Ignite Positive Changes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ignite-red: #cf462e;
+            --ignite-yellow: #ffcd1d;
+            --ignite-navy: #35575f;
+            --ignite-sage: #728b8f;
+            --ignite-orange: #faa22b;
+            --ignite-cream: #fffdfc;
+            --red-dark: #b53d28;
+            --navy-light: #456a73;
+            --white: #FFFFFF;
+            --gray-50: #F9FAFB;
+            --gray-100: #F3F4F6;
+            --gray-200: #E5E7EB;
+            --gray-300: #D1D5DB;
+            --gray-400: #9CA3AF;
+            --gray-500: #6B7280;
+            --gray-600: #4B5563;
+            --gray-700: #374151;
+            --gray-800: #1F2937;
+            --green-500: #10b981;
+            --green-100: #d1fae5;
+            --yellow-500: #f59e0b;
+            --yellow-100: #fef3c7;
+            --red-500: #ef4444;
+            --red-100: #fee2e2;
+            --blue-500: #3b82f6;
+            --blue-100: #dbeafe;
+            --purple-500: #8b5cf6;
+            --purple-100: #ede9fe;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --shadow-lg: 0 15px 40px rgba(0,0,0,0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--ignite-cream);
+            color: var(--gray-700);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--ignite-navy);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-img { height: 45px; }
+
+        .back-link {
+            color: var(--gray-300);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-link:hover { color: var(--white); }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        .tool-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tool-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--ignite-red) 0%, var(--ignite-orange) 100%);
+            color: var(--white);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .tool-header h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            color: var(--ignite-navy);
+            margin-bottom: 10px;
+        }
+
+        .tool-header p {
+            font-size: 1.1rem;
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            background: var(--white);
+            padding: 8px;
+            border-radius: 16px;
+            max-width: 400px;
+            margin: 0 auto 30px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 14px 24px;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--gray-500);
+            cursor: pointer;
+        }
+
+        .tab:hover { color: var(--gray-700); background: var(--gray-50); }
+        .tab.active { background: var(--ignite-navy); color: var(--white); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Summary Cards */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .summary-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 500px) {
+            .summary-grid { grid-template-columns: 1fr; }
+        }
+
+        .summary-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .summary-card.highlight {
+            background: linear-gradient(135deg, var(--ignite-navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+        }
+
+        .summary-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-500);
+            margin-bottom: 8px;
+        }
+
+        .summary-card.highlight .summary-label { color: rgba(255,255,255,0.8); }
+
+        .summary-value {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--ignite-navy);
+        }
+
+        .summary-card.highlight .summary-value { color: var(--ignite-yellow); }
+
+        .summary-sub {
+            font-size: 0.85rem;
+            color: var(--gray-400);
+            margin-top: 5px;
+        }
+
+        .summary-card.highlight .summary-sub { color: rgba(255,255,255,0.7); }
+
+        /* Input Section */
+        .input-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.3rem;
+            color: var(--ignite-navy);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .input-grid { grid-template-columns: 1fr; }
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--gray-700);
+            margin-bottom: 8px;
+        }
+
+        .input-group .hint {
+            font-size: 0.8rem;
+            color: var(--gray-400);
+            font-weight: 400;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid var(--gray-200);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--ignite-orange);
+        }
+
+        /* Results Section */
+        .results-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .results-grid { grid-template-columns: 1fr; }
+        }
+
+        .result-card {
+            background: var(--gray-50);
+            border-radius: 16px;
+            padding: 25px;
+        }
+
+        .result-card h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.1rem;
+            color: var(--ignite-navy);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .result-label {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        .result-value {
+            font-weight: 600;
+            color: var(--ignite-navy);
+        }
+
+        .result-value.positive { color: var(--green-500); }
+        .result-value.negative { color: var(--red-500); }
+
+        .big-result {
+            background: linear-gradient(135deg, var(--ignite-navy) 0%, var(--navy-light) 100%);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .big-result-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .big-result-value {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--ignite-yellow);
+        }
+
+        /* Churn Impact Section */
+        .churn-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .churn-scenarios {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .churn-scenarios { grid-template-columns: 1fr; }
+        }
+
+        .scenario-card {
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            border: 2px solid var(--gray-200);
+        }
+
+        .scenario-card.best {
+            border-color: var(--green-500);
+            background: var(--green-100);
+        }
+
+        .scenario-card.current {
+            border-color: var(--blue-500);
+            background: var(--blue-100);
+        }
+
+        .scenario-card.worst {
+            border-color: var(--red-500);
+            background: var(--red-100);
+        }
+
+        .scenario-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .scenario-card.best .scenario-label { color: var(--green-500); }
+        .scenario-card.current .scenario-label { color: var(--blue-500); }
+        .scenario-card.worst .scenario-label { color: var(--red-500); }
+
+        .scenario-churn {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            margin-bottom: 10px;
+        }
+
+        .scenario-ltv {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--ignite-navy);
+        }
+
+        .scenario-lifespan {
+            font-size: 0.85rem;
+            color: var(--gray-500);
+            margin-top: 5px;
+        }
+
+        /* Client Table */
+        .clients-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+        }
+
+        .add-client-form {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--gray-100);
+        }
+
+        .add-client-form .input-group {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover { transform: translateY(-2px); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--ignite-red) 0%, var(--red-dark) 100%);
+            color: var(--white);
+        }
+
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .clients-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .clients-table th {
+            text-align: left;
+            padding: 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-500);
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .clients-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .clients-table tr:hover {
+            background: var(--gray-50);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .delete-btn:hover { color: var(--red-500); }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray-400);
+        }
+
+        .empty-state span {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Learn Tab */
+        .learn-content-wrapper { max-width: 900px; margin: 0 auto; }
+
+        .why-section {
+            background: linear-gradient(135deg, var(--ignite-navy) 0%, var(--navy-light) 100%);
+            border-radius: 20px;
+            padding: 35px 40px;
+            margin-bottom: 30px;
+            color: var(--white);
+        }
+
+        .why-section h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .why-section p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--gray-300);
+            margin-bottom: 15px;
+        }
+
+        .why-section strong { color: var(--ignite-yellow); }
+
+        .concept-section {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .concept-section h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            color: var(--ignite-navy);
+            margin-bottom: 20px;
+        }
+
+        .formula-box {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .formula {
+            font-family: 'Fraunces', serif;
+            font-size: 1.3rem;
+            color: var(--ignite-navy);
+            margin-bottom: 10px;
+        }
+
+        .formula-explanation {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .metric-grid { grid-template-columns: 1fr; }
+        }
+
+        .metric-card {
+            background: var(--gray-50);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .metric-card h4 {
+            font-size: 1rem;
+            color: var(--ignite-navy);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .metric-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+        }
+
+        .pro-tips {
+            background: linear-gradient(135deg, var(--ignite-cream) 0%, #fff 100%);
+            border: 2px solid var(--ignite-yellow);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .pro-tips h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.2rem;
+            color: var(--ignite-navy);
+            margin-bottom: 20px;
+        }
+
+        .pro-tips ul { list-style: none; }
+
+        .pro-tips li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 0.9rem;
+            color: var(--gray-700);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .pro-tips li:last-child { border-bottom: none; }
+        .pro-tips li::before { content: '💡'; position: absolute; left: 0; }
+
+        .footer {
+            text-align: center;
+            padding: 40px 30px;
+            border-top: 1px solid var(--gray-200);
+            margin-top: 50px;
+        }
+
+        .footer-brand { font-size: 0.85rem; color: var(--gray-500); margin-bottom: 8px; }
+        .footer-brand a { color: var(--ignite-navy); text-decoration: none; font-weight: 600; }
+        .footer-copyright { font-size: 0.75rem; color: var(--gray-400); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <img src="YOUR-LOGO-URL-HERE" alt="Ignite Positive Changes" class="logo-img">
+        </div>
+        <a href="javascript:history.back()" class="back-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            Back to Toolkit
+        </a>
+    </header>
+
+    <div class="container">
+        <div class="tool-header">
+            <div class="tool-badge">Pro Tool</div>
+            <h1>Contract Value Calculator</h1>
+            <p>Calculate annual contract value, customer lifetime value, and understand the true impact of client churn.</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('calculator')">
+                <span>📊</span> Calculator
+            </button>
+            <button class="tab" onclick="switchTab('learn')">
+                <span>📚</span> Learn
+            </button>
+        </div>
+
+        <div id="calculator-tab" class="tab-content active">
+            
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="summary-label">Total ACV</div>
+                    <div class="summary-value" id="totalACV">$0</div>
+                    <div class="summary-sub">annual contract value</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Avg Contract</div>
+                    <div class="summary-value" id="avgContract">$0</div>
+                    <div class="summary-sub">per client/year</div>
+                </div>
+                <div class="summary-card highlight">
+                    <div class="summary-label">Total LTV</div>
+                    <div class="summary-value" id="totalLTV">$0</div>
+                    <div class="summary-sub">lifetime value</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Active Clients</div>
+                    <div class="summary-value" id="clientCount">0</div>
+                    <div class="summary-sub">in portfolio</div>
+                </div>
+            </div>
+
+            <!-- Quick Calculator -->
+            <div class="input-section">
+                <h2 class="section-title">🧮 Quick Calculator</h2>
+                <p style="color: var(--gray-500); margin-bottom: 20px;">Calculate contract value for a single client or use as your baseline metrics.</p>
+                
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label>Monthly Retainer / Revenue</label>
+                        <input type="text" id="monthlyRevenue" placeholder="$2,500" oninput="formatAmount(this); calculate()">
+                        <span class="hint">What you charge per month</span>
+                    </div>
+                    <div class="input-group">
+                        <label>Annual Churn Rate</label>
+                        <input type="number" id="churnRate" value="20" min="0" max="100" onchange="calculate()">
+                        <span class="hint">% of clients who leave per year</span>
+                    </div>
+                    <div class="input-group">
+                        <label>Gross Margin</label>
+                        <input type="number" id="grossMargin" value="70" min="0" max="100" onchange="calculate()">
+                        <span class="hint">% profit after direct costs</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div class="results-section">
+                <h2 class="section-title">📈 Value Analysis</h2>
+                
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h3>📅 Contract Value</h3>
+                        <div class="result-row">
+                            <span class="result-label">Monthly Revenue</span>
+                            <span class="result-value" id="resultMonthly">$0</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Annual Contract Value (ACV)</span>
+                            <span class="result-value" id="resultACV">$0</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Annual Gross Profit</span>
+                            <span class="result-value positive" id="resultProfit">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>⏳ Lifetime Value</h3>
+                        <div class="result-row">
+                            <span class="result-label">Expected Lifespan</span>
+                            <span class="result-value" id="resultLifespan">0 years</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Lifetime Revenue (LTV)</span>
+                            <span class="result-value" id="resultLTV">$0</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Lifetime Profit</span>
+                            <span class="result-value positive" id="resultLTVProfit">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Churn Impact -->
+            <div class="churn-section">
+                <h2 class="section-title">📉 Churn Impact Scenarios</h2>
+                <p style="color: var(--gray-500); margin-bottom: 10px;">See how improving (or worsening) your client retention affects lifetime value.</p>
+
+                <div class="churn-scenarios">
+                    <div class="scenario-card best">
+                        <div class="scenario-label">🎯 Best Case</div>
+                        <div class="scenario-churn">10% annual churn</div>
+                        <div class="scenario-ltv" id="ltvBest">$0</div>
+                        <div class="scenario-lifespan" id="lifespanBest">10 year avg lifespan</div>
+                    </div>
+                    <div class="scenario-card current">
+                        <div class="scenario-label">📍 Current</div>
+                        <div class="scenario-churn" id="currentChurnLabel">20% annual churn</div>
+                        <div class="scenario-ltv" id="ltvCurrent">$0</div>
+                        <div class="scenario-lifespan" id="lifespanCurrent">5 year avg lifespan</div>
+                    </div>
+                    <div class="scenario-card worst">
+                        <div class="scenario-label">⚠️ Worst Case</div>
+                        <div class="scenario-churn">40% annual churn</div>
+                        <div class="scenario-ltv" id="ltvWorst">$0</div>
+                        <div class="scenario-lifespan" id="lifespanWorst">2.5 year avg lifespan</div>
+                    </div>
+                </div>
+
+                <div class="big-result" style="margin-top: 25px;">
+                    <div class="big-result-label">Reducing churn by 10% increases LTV by</div>
+                    <div class="big-result-value" id="churnImpact">$0</div>
+                </div>
+            </div>
+
+            <!-- Client Portfolio -->
+            <div class="clients-section">
+                <h2 class="section-title">👥 Client Portfolio Tracker</h2>
+                <p style="color: var(--gray-500); margin-bottom: 20px;">Add your clients to see total portfolio value and identify your highest-value relationships.</p>
+
+                <div class="add-client-form">
+                    <div class="input-group">
+                        <label>Client Name</label>
+                        <input type="text" id="clientName" placeholder="ABC Corp">
+                    </div>
+                    <div class="input-group">
+                        <label>Monthly Value</label>
+                        <input type="text" id="clientMonthly" placeholder="$2,500" oninput="formatAmount(this)">
+                    </div>
+                    <div class="input-group">
+                        <label>Months Active</label>
+                        <input type="number" id="clientMonths" value="12" min="1">
+                    </div>
+                    <div class="input-group">
+                        <label>Contract Type</label>
+                        <select id="clientType">
+                            <option value="retainer">Retainer</option>
+                            <option value="project">Project-Based</option>
+                            <option value="hourly">Hourly</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="addClient()" style="align-self: flex-end;">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+                        Add Client
+                    </button>
+                </div>
+
+                <div id="clientsTableContainer">
+                    <div class="empty-state">
+                        <span>👥</span>
+                        <p>No clients added yet. Add your first client above!</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="learn-tab" class="tab-content">
+            <div class="learn-content-wrapper">
+                <div class="why-section">
+                    <h2>📊 Why Contract Value Matters</h2>
+                    <p><strong>Not all clients are created equal.</strong> A $500/month client who stays for 5 years is worth $30,000 — far more than a $2,000/month client who leaves after 3 months ($6,000).</p>
+                    <p>Understanding these metrics helps you decide how much to invest in acquiring new clients, which clients deserve VIP treatment, and where to focus your retention efforts.</p>
+                </div>
+
+                <div class="concept-section">
+                    <h2>🧮 Key Formulas</h2>
+                    
+                    <div class="formula-box">
+                        <div class="formula">ACV = Monthly Revenue × 12</div>
+                        <div class="formula-explanation">Annual Contract Value — what a client is worth per year</div>
+                    </div>
+
+                    <div class="formula-box">
+                        <div class="formula">Customer Lifespan = 1 ÷ Churn Rate</div>
+                        <div class="formula-explanation">If 20% of clients leave each year, average lifespan = 1/0.20 = 5 years</div>
+                    </div>
+
+                    <div class="formula-box">
+                        <div class="formula">LTV = ACV × Customer Lifespan</div>
+                        <div class="formula-explanation">Lifetime Value — total revenue from a client over the relationship</div>
+                    </div>
+
+                    <div class="formula-box">
+                        <div class="formula">LTV:CAC Ratio = LTV ÷ Customer Acquisition Cost</div>
+                        <div class="formula-explanation">Should be at least 3:1 — you get $3 for every $1 spent acquiring</div>
+                    </div>
+                </div>
+
+                <div class="concept-section">
+                    <h2>📈 Key Metrics Explained</h2>
+                    
+                    <div class="metric-grid">
+                        <div class="metric-card">
+                            <h4>📅 ACV (Annual Contract Value)</h4>
+                            <p>The yearly value of a client relationship. Helps you forecast annual revenue and compare client value on the same timeframe.</p>
+                        </div>
+                        <div class="metric-card">
+                            <h4>⏳ LTV (Lifetime Value)</h4>
+                            <p>Total expected revenue from a client. Knowing this tells you how much you can afford to spend acquiring similar clients.</p>
+                        </div>
+                        <div class="metric-card">
+                            <h4>📉 Churn Rate</h4>
+                            <p>Percentage of clients who leave per year. Lower is better. Even small improvements dramatically increase LTV.</p>
+                        </div>
+                        <div class="metric-card">
+                            <h4>💰 Gross Margin</h4>
+                            <p>What's left after direct costs. A $5,000 client at 70% margin contributes $3,500 in actual profit.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="concept-section">
+                    <h2>🎯 Benchmarks</h2>
+                    <p style="margin-bottom: 15px;">Here's how to interpret your numbers:</p>
+                    
+                    <div class="result-card">
+                        <div class="result-row">
+                            <span class="result-label">Excellent Churn Rate</span>
+                            <span class="result-value positive">&lt; 10% annually</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Good Churn Rate</span>
+                            <span class="result-value">10-20% annually</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Needs Work</span>
+                            <span class="result-value negative">&gt; 25% annually</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Healthy LTV:CAC Ratio</span>
+                            <span class="result-value positive">3:1 or higher</span>
+                        </div>
+                        <div class="result-row">
+                            <span class="result-label">Service Business Gross Margin</span>
+                            <span class="result-value">60-80%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pro-tips">
+                    <h3>💡 Pro Tips</h3>
+                    <ul>
+                        <li><strong>Reducing churn is usually easier than acquiring new clients.</strong> A 5% improvement in retention can increase profits by 25-95%.</li>
+                        <li><strong>Retainers beat projects for LTV.</strong> Monthly recurring revenue creates longer relationships and more predictable value.</li>
+                        <li><strong>Track churn by client segment.</strong> Your $10K clients might have 5% churn while $2K clients have 30%. Treat them differently.</li>
+                        <li><strong>Include expansion revenue.</strong> If clients typically upgrade or buy more over time, your LTV is higher than the basic formula suggests.</li>
+                        <li><strong>Invest proportionally.</strong> If a client's LTV is $50K, spending $500 on a holiday gift or quarterly check-in is a no-brainer.</li>
+                        <li><strong>Know your "danger zone."</strong> If average lifespan is 3 years, clients at month 30+ need extra attention to renew.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-brand">Part of the <a href="#">Ignite Positive Changes Business Toolkit</a></div>
+        <div class="footer-copyright">© 2025 Discover Your Success with Alayna Marie | Built for Ignite Positive Changes Fractional</div>
+    </footer>
+
+    <script>
+        let clients = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadData();
+            calculate();
+        });
+
+        function formatAmount(input) {
+            let value = input.value.replace(/[^0-9.]/g, '');
+            if (value) {
+                const num = parseFloat(value);
+                if (!isNaN(num)) {
+                    input.value = '$' + num.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+                }
+            }
+        }
+
+        function parseAmount(str) {
+            if (!str) return 0;
+            return parseFloat(str.replace(/[^0-9.]/g, '')) || 0;
+        }
+
+        function formatMoney(num) {
+            return '$' + Math.round(num).toLocaleString('en-US');
+        }
+
+        function calculate() {
+            const monthly = parseAmount(document.getElementById('monthlyRevenue').value);
+            const churnRate = parseFloat(document.getElementById('churnRate').value) || 20;
+            const grossMargin = parseFloat(document.getElementById('grossMargin').value) || 70;
+
+            // Basic calculations
+            const acv = monthly * 12;
+            const annualProfit = acv * (grossMargin / 100);
+            const lifespan = churnRate > 0 ? 1 / (churnRate / 100) : 10;
+            const ltv = acv * lifespan;
+            const ltvProfit = ltv * (grossMargin / 100);
+
+            // Update results
+            document.getElementById('resultMonthly').textContent = formatMoney(monthly);
+            document.getElementById('resultACV').textContent = formatMoney(acv);
+            document.getElementById('resultProfit').textContent = formatMoney(annualProfit);
+            document.getElementById('resultLifespan').textContent = lifespan.toFixed(1) + ' years';
+            document.getElementById('resultLTV').textContent = formatMoney(ltv);
+            document.getElementById('resultLTVProfit').textContent = formatMoney(ltvProfit);
+
+            // Churn scenarios
+            const ltvBest = acv * (1 / 0.10); // 10% churn
+            const ltvCurrent = ltv;
+            const ltvWorst = acv * (1 / 0.40); // 40% churn
+
+            document.getElementById('ltvBest').textContent = formatMoney(ltvBest);
+            document.getElementById('ltvCurrent').textContent = formatMoney(ltvCurrent);
+            document.getElementById('ltvWorst').textContent = formatMoney(ltvWorst);
+
+            document.getElementById('currentChurnLabel').textContent = churnRate + '% annual churn';
+            document.getElementById('lifespanBest').textContent = '10 year avg lifespan';
+            document.getElementById('lifespanCurrent').textContent = lifespan.toFixed(1) + ' year avg lifespan';
+            document.getElementById('lifespanWorst').textContent = '2.5 year avg lifespan';
+
+            // Churn impact - show value of 10% reduction
+            const improvedChurn = Math.max(5, churnRate - 10);
+            const improvedLifespan = 1 / (improvedChurn / 100);
+            const improvedLTV = acv * improvedLifespan;
+            const impact = improvedLTV - ltv;
+            document.getElementById('churnImpact').textContent = formatMoney(impact);
+
+            updatePortfolioSummary();
+            saveData();
+        }
+
+        function addClient() {
+            const name = document.getElementById('clientName').value.trim();
+            const monthly = parseAmount(document.getElementById('clientMonthly').value);
+            const months = parseInt(document.getElementById('clientMonths').value) || 12;
+            const type = document.getElementById('clientType').value;
+
+            if (!name) {
+                alert('Please enter a client name.');
+                return;
+            }
+            if (monthly <= 0) {
+                alert('Please enter a valid monthly value.');
+                return;
+            }
+
+            const churnRate = parseFloat(document.getElementById('churnRate').value) || 20;
+            const lifespan = churnRate > 0 ? 1 / (churnRate / 100) : 10;
+
+            const client = {
+                id: Date.now(),
+                name: name,
+                monthly: monthly,
+                months: months,
+                type: type,
+                acv: monthly * 12,
+                ltv: monthly * 12 * lifespan
+            };
+
+            clients.push(client);
+
+            // Clear form
+            document.getElementById('clientName').value = '';
+            document.getElementById('clientMonthly').value = '';
+            document.getElementById('clientMonths').value = '12';
+
+            renderClients();
+            updatePortfolioSummary();
+            saveData();
+        }
+
+        function deleteClient(id) {
+            clients = clients.filter(c => c.id !== id);
+            renderClients();
+            updatePortfolioSummary();
+            saveData();
+        }
+
+        function renderClients() {
+            const container = document.getElementById('clientsTableContainer');
+
+            if (clients.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <span>👥</span>
+                        <p>No clients added yet. Add your first client above!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Sort by ACV descending
+            const sorted = [...clients].sort((a, b) => b.acv - a.acv);
+
+            let html = `
+                <table class="clients-table">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Type</th>
+                            <th>Monthly</th>
+                            <th>Months</th>
+                            <th>ACV</th>
+                            <th>Est. LTV</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            sorted.forEach(c => {
+                const typeLabel = c.type === 'retainer' ? '🔄 Retainer' : c.type === 'project' ? '📋 Project' : '⏱️ Hourly';
+                html += `
+                    <tr>
+                        <td><strong>${c.name}</strong></td>
+                        <td>${typeLabel}</td>
+                        <td>${formatMoney(c.monthly)}</td>
+                        <td>${c.months} mo</td>
+                        <td><strong>${formatMoney(c.acv)}</strong></td>
+                        <td style="color: var(--green-500);">${formatMoney(c.ltv)}</td>
+                        <td>
+                            <button class="delete-btn" onclick="deleteClient(${c.id})" title="Delete">
+                                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"/></svg>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function updatePortfolioSummary() {
+            const totalACV = clients.reduce((sum, c) => sum + c.acv, 0);
+            const totalLTV = clients.reduce((sum, c) => sum + c.ltv, 0);
+            const avgContract = clients.length > 0 ? totalACV / clients.length : 0;
+
+            document.getElementById('totalACV').textContent = formatMoney(totalACV);
+            document.getElementById('totalLTV').textContent = formatMoney(totalLTV);
+            document.getElementById('avgContract').textContent = formatMoney(avgContract);
+            document.getElementById('clientCount').textContent = clients.length;
+        }
+
+        function saveData() {
+            const data = {
+                monthlyRevenue: document.getElementById('monthlyRevenue').value,
+                churnRate: document.getElementById('churnRate').value,
+                grossMargin: document.getElementById('grossMargin').value,
+                clients: clients
+            };
+            localStorage.setItem('contractValueCalculator', JSON.stringify(data));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem('contractValueCalculator');
+            if (!saved) return;
+
+            const data = JSON.parse(saved);
+            
+            if (data.monthlyRevenue) document.getElementById('monthlyRevenue').value = data.monthlyRevenue;
+            if (data.churnRate) document.getElementById('churnRate').value = data.churnRate;
+            if (data.grossMargin) document.getElementById('grossMargin').value = data.grossMargin;
+            if (data.clients) clients = data.clients;
+
+            renderClients();
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+            event.target.closest('.tab').classList.add('active');
+        }
+    </script>
+</body>
+</html>
